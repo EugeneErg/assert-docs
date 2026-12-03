@@ -13,6 +13,20 @@ $order->violations(['maxQty' => 10, 'lines' => [['sku' => 'A', 'qty' => 2], ['sk
 // lines[1].qty must be greater than or equal to 1 and less than or equal to maxQty
 ```
 
+## A request body
+
+Only known fields, each with its format:
+
+```php
+$createUser = Assert::all(
+    Assert::keys(Assert::value(), required: ['email', 'password'], optional: ['name', 'birthday']),
+    Assert::key('email')->isString()->email(),
+    Assert::key('password')->isString()->length()->between(8, 64),
+    Assert::key('name')->optional()->isString()->length()->between(1, 100),
+    Assert::key('birthday')->optional()->isString()->dateFormat('Y-m-d'),
+);
+```
+
 ## A date range
 
 Dates compare with dates:

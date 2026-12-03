@@ -29,6 +29,7 @@ Assert::some(Assert::ref('roles'), Assert::equal(Assert::value(), 'admin'))->vio
 | Rule | Message |
 |---|---|
 | `exists($ref)` | `id must exist` |
+| `keys($ref, required: [...], optional: [...], extra: false)` | `user.id must exist`, `user.x must not exist` |
 | `type($x, 'int\|string')` | `value must be of type int\|string, float given` |
 | `isString`, `isInteger`, `isFloat`, `isBool`, `isNull`, `isArray`, `isObject`, `isIterable`, `isCallable`, `isNumeric` | `value must be of type string, int given` |
 | `instanceOf($x, Countable::class)` | `value must be of type Countable, stdClass given` |
@@ -67,6 +68,19 @@ Assert::lessThan(Assert::ref('qty'), 10)->violations(['qty' => '5']);
 
 Cast or check `isNumeric` first if your input comes as strings.
 
+## Keys
+
+`keys()` checks which keys an array or an object has. Each missing required key is reported as `exists` with the path of that key, and each key that is neither required nor optional as a negated `exists`:
+
+```php
+Assert::key('user')->keys(required: ['id', 'email'], optional: ['name'])->violations(['user' => ['name' => 'a', 'x' => 1]]);
+// user.id must exist
+// user.email must exist
+// user.x must not exist
+```
+
+With `extra: true`, other keys are allowed and only the required ones are checked. It works with arrays, `Traversable` objects and the public properties of plain objects; `"1"` and `1` are the same key.
+
 ## Strings
 
 | Rule | Message |
@@ -75,3 +89,19 @@ Cast or check `isNumeric` first if your input comes as strings.
 | `isRegularExpression($x)` | `value must be a valid regular expression` |
 
 A broken pattern in `matchesRegularExpression` is reported, not thrown: `"/^a" must be a valid regular expression (No ending delimiter '/' found)`.
+
+## Formats
+
+| Rule | Message |
+|---|---|
+| `email($x, unicode: false)` | `value must be an email address` |
+| `uuid($x)` | `value must be a UUID` |
+| `url($x, schemes: ['http', 'https'])` | `value must be a URL (http, https)` |
+| `dateFormat($x, 'Y-m-d')` | `value must be a date in the format Y-m-d` |
+
+- `email` uses PHP's `FILTER_VALIDATE_EMAIL`. With `unicode: true` it also accepts non-ASCII characters before the `@`.
+- `uuid` takes the canonical 8-4-4-4-12 form of any version, in any case.
+- `url` needs an absolute URL with one of the schemes.
+- `dateFormat` needs the date written exactly in the format: `2026-02-30` and `2026-2-3` are not `Y-m-d` dates.
+
+A value that is not a string is reported as [`invalid`](/guide/violations#codes).
