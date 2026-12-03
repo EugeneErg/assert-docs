@@ -27,3 +27,5 @@ What it gives you:
 
 - **Mapping input to objects.** Assert checks data; it does not hydrate DTOs. Use it before or after your mapper.
 - **Framework forms.** If your framework already validates forms with its own constraints and error rendering, keep using them there.
+
+See the [comparison](/guide/comparison) with Respect\Validation, Laravel validation and webmozart/assert, with benchmarks.
