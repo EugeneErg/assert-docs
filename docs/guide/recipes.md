@@ -3,13 +3,10 @@
 ## An order with lines
 
 ```php
-$order = Assert::all(
-    Assert::greaterThan(Assert::count(Assert::ref('lines')), 0),
-    Assert::each(Assert::ref('lines'), Assert::all(
-        Assert::isString(Assert::ref('sku')),
-        Assert::between(Assert::ref('qty'), 1, Assert::parent(2, 'maxQty')),
-    )),
-);
+$order = Assert::key('lines')->isArray()->count()->greaterThan(0)->each(Assert::all(
+    Assert::key('sku')->isString(),
+    Assert::key('qty')->between(1, Assert::parent(2, 'maxQty')),
+));
 
 $order->violations(['maxQty' => 10, 'lines' => [['sku' => 'A', 'qty' => 2], ['sku' => 5, 'qty' => 11]]]);
 // lines[1].sku must be of type string, int given
@@ -32,7 +29,7 @@ $period = Assert::all(
 ## A status from a list
 
 ```php
-Assert::in(Assert::ref('status'), ['draft', 'published']);
+Assert::key('status')->in(['draft', 'published']);
 // status must be one of ["draft", "published"]
 ```
 
@@ -44,15 +41,15 @@ In a PATCH, every field is optional, but a field that is sent must be valid:
 
 ```php
 $patch = Assert::all(
-    Assert::optional(Assert::ref('name'), Assert::between(Assert::length(Assert::ref('name')), 1, 100)),
-    Assert::optional(Assert::ref('email'), Assert::matchesRegularExpression(Assert::ref('email'), '/^[^@\s]+@[^@\s]+$/')),
+    Assert::key('name')->optional()->isString()->length()->between(1, 100),
+    Assert::key('email')->optional()->isString()->matchesRegularExpression('/^[^@\s]+@[^@\s]+$/'),
 );
 ```
 
 ## At least one admin
 
 ```php
-Assert::some(Assert::ref('roles'), Assert::equal(Assert::value(), 'admin'));
+Assert::key('roles')->some(Assert::that(Assert::value())->equal('admin'));
 ```
 
 ## Arguments of a function

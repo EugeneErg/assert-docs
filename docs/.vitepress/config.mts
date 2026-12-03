@@ -23,6 +23,7 @@ export default defineConfig({
           items: [
             { text: 'Why Assert', link: '/guide/why' },
             { text: 'Getting started', link: '/guide/getting-started' },
+            { text: 'Chains', link: '/guide/chains' },
             { text: 'Operands and references', link: '/guide/operands' },
             { text: 'Rules', link: '/guide/rules' },
             { text: 'Negation', link: '/guide/negation' },
