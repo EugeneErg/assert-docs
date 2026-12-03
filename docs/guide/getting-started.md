@@ -12,21 +12,18 @@ PHP 8.3+ with `ext-mbstring`. There are no other dependencies.
 
 ```php
 use EugeneErg\Assert\Assert;
-use EugeneErg\Assert\ValidationException;
 
 $signup = Assert::all(
-    Assert::isString(Assert::ref('email')),
-    Assert::matchesRegularExpression(Assert::ref('email'), '/^[^@\s]+@[^@\s]+$/'),
-    Assert::between(Assert::length(Assert::ref('password')), 8, 64),
-    Assert::equal(Assert::ref('passwordRepeat'), Assert::ref('password')),
-    Assert::optional(Assert::ref('age'), Assert::all(
-        Assert::isInteger(Assert::ref('age')),
-        Assert::greaterThanOrEqual(Assert::ref('age'), 18),
-    )),
+    Assert::key('email')->isString()->matchesRegularExpression('/^[^@\s]+@[^@\s]+$/'),
+    Assert::key('password')->isString()->length()->between(8, 64),
+    Assert::key('passwordRepeat')->equal(Assert::ref('password')),
+    Assert::key('age')->optional()->isInteger()->greaterThanOrEqual(18),
 );
 ```
 
-The first argument of every rule is its **subject**, the thing being checked. Here the subjects are keys of the data, reached with `Assert::ref()`.
+`Assert::key('email')` starts a [chain](/guide/chains) of rules about one key. The rules run in order, and the chain stops at the first one that fails. `optional()` lets a missing key pass.
+
+Every rule also exists as a static method whose first argument is the **subject**: `Assert::isString(Assert::ref('email'))`. Use that form to compare fields with each other or to build rules from parts. Both forms mix freely.
 
 ## Run it
 
@@ -41,7 +38,7 @@ $signup->assert($data);      // throws ValidationException when it is not
 For `['email' => 'bob', 'password' => '123', 'passwordRepeat' => '124', 'age' => 16]`, `assert()` throws an exception with these messages:
 
 ```
-email must match "/^[^@\\s]+@[^@\\s]+$/"
+email must match "/^[^@\s]+@[^@\s]+$/"
 length of password must be greater than or equal to 8 and less than or equal to 64
 passwordRepeat must be identical to password
 age must be greater than or equal to 18
@@ -59,6 +56,7 @@ Assert::lessThan($from, $to)->assert();  // "10 must be less than 5" when $from 
 
 ## Next
 
+- [Chains](/guide/chains): `key()`, `optional()`, `nullable()`, `length()`.
 - [Operands and references](/guide/operands): `value`, `ref`, `parent`, `length`, `count`.
 - [Rules](/guide/rules): every rule with its message.
 - [Negation](/guide/negation) and [conditions](/guide/conditions).

@@ -2,6 +2,8 @@
 
 Every rule is built by a static method of `EugeneErg\Assert\Assert`. The first argument is the subject; the other arguments can be literals or [expressions](/guide/operands) too.
 
+Each rule below, except the logic ones, also exists as a [chain](/guide/chains) method without the subject: `Assert::key('x')->lessThan(5)`.
+
 ## Logic
 
 | Rule | Holds when |
