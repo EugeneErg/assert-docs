@@ -31,6 +31,7 @@ Every rule of `Assert` has a chain method without the subject argument: `isStrin
 |---|---|
 | `notEmpty()` | the value must not be empty |
 | `exists()` | the key must be present (a chain on a key only) |
+| `keys(required, optional, extra)` | which keys the value has ([details](/guide/rules#keys)); a chain on a key only |
 | `each(Rule)`, `some(Rule)` | the rule must hold for every element or for one; inside, `Assert::value()` is the element |
 | `rule(Rule)` | any other rule; it sees the same data as the chain |
 
