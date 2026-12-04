@@ -31,6 +31,7 @@ export default defineConfig({
             { text: 'Conditions', link: '/guide/conditions' },
             { text: 'Violations', link: '/guide/violations' },
             { text: 'Custom rules', link: '/guide/custom-rules' },
+            { text: 'Compiling', link: '/guide/compiling' },
             { text: 'Recipes', link: '/guide/recipes' },
             { text: 'Comparison', link: '/guide/comparison' },
           ],

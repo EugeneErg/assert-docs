@@ -17,23 +17,24 @@ The [benchmark](https://github.com/EugeneErg/Assert/tree/main/benchmarks) valida
 
 ### Valid order
 
-| Lines | Assert | Laravel | Respect |
-|---:|---:|---:|---:|
-| 10 | 0.19 ms | 2.95 ms | 0.11 ms |
-| 100 | 1.77 ms | 22 ms | 0.71 ms |
-| 1 000 | 17 ms | 219 ms | 6.5 ms |
-| 10 000 | 170 ms | 2 341 ms | 72 ms |
+| Lines | Assert | Assert, [compiled](./compiling) | Laravel | Respect |
+|---:|---:|---:|---:|---:|
+| 10 | 0.10 ms | 0.01 ms | 1.8 ms | 0.09 ms |
+| 100 | 0.99 ms | 0.04 ms | 18 ms | 0.55 ms |
+| 1 000 | 8.7 ms | 0.40 ms | 157 ms | 6.0 ms |
+| 10 000 | 120 ms | 4.0 ms | 1 871 ms | 49 ms |
 
 ### Every line invalid, all errors collected
 
 | Lines | Assert | Laravel | Respect |
 |---:|---:|---:|---:|
-| 100 | 2.3 ms | 29 ms | 8.8 ms, 4.4 MB |
-| 1 000 | 22 ms, 0.9 MB | 278 ms, 2.6 MB | 98 ms, 44 MB |
-| 10 000 | 252 ms, 8.9 MB | 2 929 ms, 27 MB | 1 106 ms, 441 MB |
+| 100 | 1.9 ms | 22 ms | 9.9 ms, 4.4 MB |
+| 1 000 | 15 ms, 2.0 MB | 219 ms, 2.6 MB | 121 ms, 44 MB |
+| 10 000 | 260 ms, 20 MB | 2 407 ms, 27 MB | 1 059 ms, 441 MB |
 
-- **Against Laravel**, Assert is about 13× faster on valid data and 12× faster on invalid data.
-- **Against Respect**, Assert is about 2.5× slower on valid data: each of its rules resolves its operands, because any of them can be a reference into the data. On invalid data it is about 4.5× faster and uses about 50× less memory, because Respect builds a tree of exceptions for its messages.
+- **Compiled**, Assert checks valid data about 12× faster than Respect and about 20× faster than its own rules. Compiling does not change invalid data: the rule collects the violations.
+- **Against Laravel**, plain Assert is about 15× faster on valid data and 13× faster on invalid data.
+- **Against Respect**, plain Assert is about 2× slower on valid data: each of its rules resolves its operands, because any of them can be a reference into the data. On invalid data it is about 6× faster and uses about 20× less memory, because Respect builds a tree of exceptions for its messages.
 
 The numbers depend on the machine; the script is in the repository, so you can run it on yours.
 
@@ -41,4 +42,4 @@ The numbers depend on the machine; the script is in the repository, so you can r
 
 - **You only guard function arguments** and want PHPStan or Psalm to narrow types after the check: webmozart/assert.
 - **You are inside Laravel forms** and want its error bags, translations and `old()` input: Laravel validation.
-- **You need one of 150+ ready rules** (phone numbers, credit cards, ISBN) and validate mostly valid data in hot loops: Respect\Validation.
+- **You need one of 150+ ready rules** (phone numbers, credit cards, ISBN): Respect\Validation.
