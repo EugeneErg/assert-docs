@@ -92,7 +92,7 @@ A template without a translation stays English. A violation with alternatives (`
 
 ### Machine translation
 
-To translate with a service, extend `Messages\TemplateFormatter` and translate the template in `translate()`. The bridge to the [ICU i18n translator](https://eugeneerg.github.io/icu-i18n-docs/) does this. It translates each template once per language and keeps the translation in its storage.
+To translate with a service, extend `Messages\TemplateFormatter` and translate the template in `translate()`. [eugene-erg/assert-icu-i18n-translator](/packages/icu-i18n-translator), the bridge to the [ICU i18n translator](https://eugeneerg.github.io/icu-i18n-docs/), does this. It translates each template once per language and keeps the translation in its storage.
 
 ### The templates
 
