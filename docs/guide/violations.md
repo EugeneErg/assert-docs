@@ -62,4 +62,48 @@ $errors = array_map(
 
 ## Messages in other languages
 
-The messages are English. For other languages, build the text from `code` and `parameters`, for example with ICU MessageFormat templates keyed by code. The [ICU i18n translator](https://eugeneerg.github.io/icu-i18n-docs/) can machine-translate such templates into every language your app supports.
+Each violation keeps its message as an English template and its arguments:
+
+```php
+$violation->message;    // "qty must be less than 5"
+$violation->template;   // "{subject} must be less than {limit}"
+$violation->arguments;  // ["subject" => "qty", "value" => "qty", "limit" => "5"]
+```
+
+A translation works on the template, so a single translation covers every value. A message formatter (`Messages\MessageFormatter`) turns a violation into text in a language.
+
+### Translations written by hand
+
+```php
+use EugeneErg\Assert\Messages\DictionaryFormatter;
+
+$formatter = new DictionaryFormatter(['ru' => [
+    '{subject} must be less than {limit}' => '{subject} должно быть меньше {limit}',
+    '{subject} must be of type {expected}, {given} given' => '{subject} должно быть типа {expected}, а не {given}',
+    '{left} or {right}' => '{left} или {right}',
+    '{left} and {right}' => '{left} и {right}',
+]]);
+
+$formatter->formatAll($rule->violations($data), 'ru');
+// ["qty должно быть меньше 5", "name должно быть типа string, а не int"]
+```
+
+A template without a translation stays English. A violation with alternatives (`any`) is put together from its translated parts with the `{left} or {right}` and `{left} and {right}` templates.
+
+### Machine translation
+
+To translate with a service, extend `Messages\TemplateFormatter` and translate the template in `translate()`. The bridge to the [ICU i18n translator](https://eugeneerg.github.io/icu-i18n-docs/) does this. It translates each template once per language and keeps the translation in its storage.
+
+### The templates
+
+| Template | Used by |
+|---|---|
+| `{subject} must be of type {expected}, {given} given` | type rules, and any operand of the wrong type |
+| `{subject} must be of type {expected} to compare with {other}, {given} given` | comparisons of different kinds |
+| `{subject} must exist`, `{subject} must not exist` | `exists`, `keys` |
+| `{subject} must contain at least one element` | `some`, `not(each)` |
+| `{subject} must be less than {limit}` and the like | each rule; the [rules](/guide/rules) list their messages |
+
+Under `not()`, `must` becomes `must not`.
+
+Paths such as `items[1].qty` are not translated.
