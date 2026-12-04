@@ -32,6 +32,7 @@ export default defineConfig({
             { text: 'Violations', link: '/guide/violations' },
             { text: 'Custom rules', link: '/guide/custom-rules' },
             { text: 'Compiling', link: '/guide/compiling' },
+            { text: 'PHPStan', link: '/guide/phpstan' },
             { text: 'Recipes', link: '/guide/recipes' },
             { text: 'Comparison', link: '/guide/comparison' },
           ],
