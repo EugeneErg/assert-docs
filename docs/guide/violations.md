@@ -106,4 +106,17 @@ To translate with a service, extend `Messages\TemplateFormatter` and translate t
 
 Under `not()`, `must` becomes `must not`.
 
-Paths such as `items[1].qty` are not translated.
+### Names of fields
+
+By default a message names a value by its path, `items[1].qty`. Give the paths names in English: they are translated like templates.
+
+```php
+$formatter = $formatter->withNames([
+    'items.*.qty' => 'quantity',  // "*" stands for any one key
+    'max' => 'maximum',
+]);
+// with 'quantity' => 'количество' and 'maximum' => 'максимум' in the dictionary:
+// "количество должно быть не больше максимум"
+```
+
+The first pattern that matches the whole path wins. Each violation keeps in `paths` where its subject and any referenced operand lie, so the limit `Assert::ref('max')` gets its name too.
