@@ -40,6 +40,6 @@ The numbers depend on the machine; the script is in the repository, so you can r
 
 ## When to pick something else
 
-- **You only guard function arguments** and want PHPStan or Psalm to narrow types after the check: webmozart/assert.
+- **You only guard function arguments** and want Psalm to narrow types after the check, or want no objects at all: webmozart/assert. With PHPStan, Assert [narrows types too](./phpstan).
 - **You are inside Laravel forms** and want its error bags, translations and `old()` input: Laravel validation.
 - **You need one of 150+ ready rules** (phone numbers, credit cards, ISBN): Respect\Validation.
