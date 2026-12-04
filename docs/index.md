@@ -27,6 +27,8 @@ features:
     details: Each violation carries a code, a path like items[1].qty, a message and its parameters, ready to return from an API or to translate.
   - title: Conditions
     details: optional() checks a key only when it is present. when() picks a branch, such as "companies need a VAT number, people must not have one".
+  - title: Documentation from the rules
+    details: eugene-erg/assert-open-api turns a rule into an OpenAPI schema, and lists what JSON Schema cannot say instead of dropping it.
   - title: Tested to the last mutant
     details: PHP 8.3+, PHPStan at max with strict rules, 100% line coverage and a 100% mutation score with Infection, no runtime dependencies.
 ---
