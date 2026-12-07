@@ -9,7 +9,7 @@
 | Negation of any rule | `not()`, composites by De Morgan | no | `not()` | no | no |
 | All failures at once | yes | yes | `assert()` | yes | no, stops at the first |
 | Failure as data | code, path, parameters | violations with path, code, parameters | a tree of exceptions | messages by field | an exception message |
-| Ready rules | ~30 | ~70 | 150+ | ~100 | ~90 |
+| Ready rules | ~65 | ~70 | 150+ | ~100 | ~90 |
 | Attributes on DTOs | no | yes | no | no | no |
 | PHPStan knows the type after a check | yes | no | no | no | yes, with a plugin |
 | OpenAPI schemas from the rules and back | [yes](/packages/open-api) | no | no | no | no |
@@ -48,4 +48,4 @@ The numbers depend on the machine; the script is in the repository, so you can r
 - **You only guard function arguments** and want Psalm to narrow types after the check, or want no objects at all: webmozart/assert. With PHPStan, Assert [narrows types too](./phpstan).
 - **You validate DTOs in a Symfony application** and want constraints as attributes, forms and the profiler: Symfony Validator.
 - **You are inside Laravel forms** and want its error bags, translations and `old()` input: Laravel validation.
-- **You need one of 150+ ready rules** (phone numbers, credit cards, ISBN): Respect\Validation.
+- **You need one of 150+ ready rules** (phone numbers, postal codes, national IDs of many countries): Respect\Validation.
