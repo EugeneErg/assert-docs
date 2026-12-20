@@ -1,13 +1,7 @@
-# assert docs
+# assert-docs — moved
 
-The documentation site of [eugene-erg/assert](https://github.com/EugeneErg/Assert): https://eugeneerg.github.io/assert-docs/
+The documentation of Assert lives in [EugeneErg/docs](https://github.com/EugeneErg/docs) now:
+**https://eugeneerg.github.io/docs/assert/**
 
-The guides live here, in `docs/guide/`. The package pages are built from the readme of each package's repository (`scripts/packages.mjs`), so a package is documented in one place; the site is rebuilt every night to follow them.
-
-The "Products" menu and the footer link to the author's other sites (`scripts/products.mjs`); the same file is in every docs repository.
-
-```bash
-npm ci
-npm run dev                                  # readmes from GitHub
-READMES_FROM=~/src npm run dev               # readmes from local clones in ~/src/<repo>
-```
+This repository only publishes the old addresses, each sending the reader to the same page there (`redirects.mjs`,
+run by the Deploy workflow).
